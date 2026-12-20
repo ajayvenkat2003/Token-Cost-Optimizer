@@ -6,26 +6,17 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: app
+      app: server
   template:
     metadata:
       labels:
-        app: app
+        app: server
     spec:
       imagePullSecrets:
         - name: docsec
       containers:
         - name: app
-          image: server:latest
-          env:
-            - name: DATA_DIR
-              value: /data
+          image: ajayvenkat2003/server:latest
           command: "uv run fastapi run server/server.py --port 8000"
-          volumeMounts:
-            - name: local-data
-              mountPath: /data
-      volumes:
-        - name: local-data
-          hostPath:
-            path: /mnt/data
-            type: DirectoryOrCreate
+        
+     

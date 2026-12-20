@@ -20,7 +20,7 @@ spec:
           env:
             - name: DATA_DIR
               value: /data
-          command: ["sleep","infinity"]
+          command: "uv run model"
           volumeMounts:
             - name: local-data
               mountPath: /data
