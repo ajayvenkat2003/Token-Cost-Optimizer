@@ -20,7 +20,8 @@ spec:
           env:
             - name: DATA_DIR
               value: /data
-          command: ["uv run train"]
+          command: ["uv"]
+          args: ["run", "--no-sync", "train"]
           volumeMounts:
             - name: local-data
               mountPath: /data
