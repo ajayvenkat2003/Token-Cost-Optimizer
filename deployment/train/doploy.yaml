@@ -16,11 +16,11 @@ spec:
         - name: docsec
       containers:
         - name: app
-          image: python:slim
+          image: ajayvenkat2003/train-pipeline:latest
           env:
             - name: DATA_DIR
               value: /data
-          command: "uv run model"
+          command: "uv run train"
           volumeMounts:
             - name: local-data
               mountPath: /data
