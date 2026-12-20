@@ -1,0 +1,4 @@
+FROM python:latest
+RUN pip install mlflow>=3.18.2
+CMD ["/bin/bash"]
+

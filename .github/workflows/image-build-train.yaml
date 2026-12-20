@@ -1,0 +1,17 @@
+name: build-image-train
+
+on:
+  push:
+    branches:
+      - feat/train-pipeline
+
+jobs:
+  build_image:
+    runs-on: self-hosted
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+      - name: image build
+        run: |
+          docker build -t train-pipeline:latest  -f TrainDockerfile .
+          docker push train-pipeline:latest
