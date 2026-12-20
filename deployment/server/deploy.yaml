@@ -17,6 +17,9 @@ spec:
       containers:
         - name: app
           image: ajayvenkat2003/server:latest
+          env:
+            - name: GROQ_API_KEY
+              value: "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"
           command: ["uv"]
           args:
             - "run"
