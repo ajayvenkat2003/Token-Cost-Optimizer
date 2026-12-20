@@ -1,9 +1,10 @@
-FROM python:slim
+FROM python:latest
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 WORKDIR /project
 COPY ./server ./server/
 COPY pyproject.toml uv.lock README.md .python-version .
-RUN pip install uv
-RUN uv run sync
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-install-project --no-dev
 ARG GROQ_API_KEY
 ENV GROQ_API_KEY=$GROQ_API_KEY
 
