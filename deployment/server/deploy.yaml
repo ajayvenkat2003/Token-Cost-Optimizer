@@ -17,6 +17,6 @@ spec:
       containers:
         - name: app
           image: ajayvenkat2003/server:latest
-          command: "uv run fastapi run server/server.py --port 8000"
+          command: ["uv run fastapi run server/server.py --port 8000"]
         
      
