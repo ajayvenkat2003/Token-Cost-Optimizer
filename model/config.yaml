@@ -1,6 +1,0 @@
-name: "xgboost"
-tuning: True
-params:
-  n_estimators: 148
-  learning_rate: 0.006703690139250179
-  max_depth: 8
